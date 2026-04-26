@@ -1,0 +1,49 @@
+
+from ultralytics import YOLO
+import torch
+
+print("Starting multi-dataset pothole training")
+print("GPU available:", torch.cuda.is_available())
+
+dataset_A = "/kaggle/working/pothole-detection-dataset-yolov11-optimized/data.yaml"
+dataset_B = "/kaggle/working/potholes-detection-yolov8/data.yaml"
+
+model = YOLO("yolo26n.pt")
+
+cycles = 5
+
+for cycle in range(cycles):
+
+    print(f"\nCycle {cycle+1}/{cycles}")
+
+    print("Training on Dataset A")
+    model.train(
+        data=dataset_A,
+        epochs=4,
+        imgsz=640,
+        batch=16,
+        device=0,
+        project="/kaggle/working/models",
+        name="pothole_production",
+        exist_ok=True
+    )
+
+    model = YOLO("/kaggle/working/models/pothole_production/weights/best.pt")
+
+    print("Training on Dataset B")
+    model.train(
+        data=dataset_B,
+        epochs=3,
+        imgsz=640,
+        batch=16,
+        device=0,
+        project="/kaggle/working/models",
+        name="pothole_production",
+        exist_ok=True
+    )
+
+    model = YOLO("/kaggle/working/models/pothole_production/weights/best.pt")
+
+print("\nTraining complete")
+print("Model saved at:")
+print("/kaggle/working/models/pothole_production/weights/best.pt")

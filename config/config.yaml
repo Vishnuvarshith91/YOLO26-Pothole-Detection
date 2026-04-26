@@ -1,0 +1,50 @@
+# YoloPoth26 Configuration
+
+# Model Configuration
+model:
+  name: "yolo26n.pt"
+  trained_model: "models/best_yolo26.pt"
+  task: "detect"
+  conf_threshold: 0.03
+  iou_threshold: 0.45
+  device: "cpu"  # Change to "cuda:0" if GPU available
+
+# Training Configuration
+training:
+  epochs: 100
+  batch_size: 16
+  imgsz: 640
+  patience: 20
+  optimizer: "auto"
+  lr0: 0.01
+  augment: true
+
+# Detection Configuration
+detection:
+  box_color: [255, 255, 0]  # Yellow for bbox
+  mask_color: [255, 0, 0]    # Red for mask
+  box_thickness: 3
+  text_scale: 0.8
+  save_output: true
+
+# Dataset Configuration
+datasets:
+  - name: "Potholes-Detection-YOLOv8"
+    kaggle_path: "anggadwisunarto/potholes-detection-yolov8"
+  - name: "Pothole-Detection-YOLOv11"
+    kaggle_path: "muskanverma24/pothole-detection-dataset-yolov11-optimized"
+  - name: "Road-Damage-Dataset"
+    kaggle_path: "lorenzoarcioni/road-damage-dataset-potholes-cracks-and-manholes"
+
+# Classes
+classes:
+  - "pothole"
+  - "crack"
+  - "manhole"
+
+# UI Configuration
+ui:
+  title: "YoloPoth26"
+  primary_color: "#10a37f"
+  background_color: "#0d0d0d"
+  text_color: "#e8e8ec"

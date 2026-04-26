@@ -1,0 +1,7 @@
+from ultralytics import YOLO
+
+model = YOLO("models/Best_Yolo26.pt")
+
+results = model.predict("potholes9.png", show=True)
+
+print(results)

@@ -1,0 +1,58 @@
+# ═══════════════════════════════════════
+# YoloPoth26 .gitignore
+# ═══════════════════════════════════════
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environment ──
+venv/
+.venv/
+env/
+
+# ── Model Weights (large files) ──
+*.pt
+!models/Best_Yolo26.pt
+
+# ── Datasets (too large for git) ──
+datasets/
+
+# ── Training Runs ──
+runs/
+
+# ── Outputs ──
+outputs/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Streamlit ──
+.streamlit/secrets.toml
+
+# ── Kaggle ──
+.kaggle/
+kaggle.json
+
+# ── Temp Files ──
+*.tmp
+*.log
+*.bak
+
+# ── Jupyter ──
+.ipynb_checkpoints/
